@@ -65,14 +65,40 @@ public class Google.OpenLocationCode.OpenLocationCode
 
 ## `CodeArea`
 
-Coordinates of a decoded Open Location Code area.  The coordinates include the latitude and longitude of the lower left (south west) and upper right (north east) corners  and the center of the bounding box of the code area.
+A square [GeoArea](#geoarea) for the coordinates of a decoded Open Location Code area.
 
 ```csharp
 public class Google.OpenLocationCode.CodeArea
-
+    : GeoArea
 ```
 
 #### Properties <a name="codearea-properties"></a>
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Int32` | CodeLength | The length of the decoded Open Location Code. | 
+
+
+## `GeoArea`
+
+A rectangular area on the geographic coordinate system specified by the minimum and maximum [GeoPoint](#geopoint) coordinates.
+The coordinates include the latitude and longitude of the lower left (south west) and upper right (north east) corners.
+
+Additional properties exist to calculate the Center of the bounding box, and the LatitudeHeight or LongitudeWidth area dimensions in degrees.
+
+```csharp
+public class Google.OpenLocationCode.GeoArea
+
+```
+
+#### Constructors <a name="geoarea-constructors"></a>
+
+| Name | Summary | 
+| --- | --- | 
+| GeoArea(`GeoPoint` min, `GeoPoint` max) | Create a new rectangular GeoArea of the provided min and max geo points. | 
+| GeoArea(`Double` southLatitude, `Double` westLongitude, `Double` northLatitude, `Double` eastLongitude) | Create a new rectangular GeoArea of the provided min and max geo coordinates. | 
+
+#### Properties <a name="geoarea-properties"></a>
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
@@ -89,12 +115,12 @@ public class Google.OpenLocationCode.CodeArea
 | `Double` | CenterLongitude | The center longitude coordinate in decimal degrees. | 
 
 
-#### Methods <a name="codearea-methods"></a>
+#### Methods <a name="geoarea-methods"></a>
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Boolean` | Contains(`GeoPoint` point) | Determines whether this CodeArea contains the provided point | 
-| `Boolean` | Contains(`Double` latitude, `Double` longitude) | Determines whether this CodeArea contains the provided point | 
+| `Boolean` | Contains(`GeoPoint` point) | Determines whether this GeoArea contains the provided point | 
+| `Boolean` | Contains(`Double` latitude, `Double` longitude) | Determines whether this GeoArea contains the provided point | 
 
 
 ## `GeoPoint`
@@ -109,8 +135,8 @@ public struct Google.OpenLocationCode.GeoPoint
 
 #### Constructors <a name="geopoint-constructors"></a>
 
-| Name | Summary |
-| --- | --- |
+| Name | Summary | 
+| --- | --- | 
 | GeoPoint(`Double` latitude, `Double` longitude) | Creates a `GeoPoint` value of the provided latitude and longitude coordinates. | 
 
 
